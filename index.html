@@ -1,25 +1,98 @@
-<!doctype html>
-<html>
-
+<!DOCTYPE html>
+<html lang="en">
 <head>
-  <meta charset="utf-8">
-  <title>CS208 - Starter Code (UPDATE ME)!</title>
-  <meta name="description" content="">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>To-Do List</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+    }
+    h1 {
+      font-size: 24px;
+    }
+    .done-btn {
+      margin-left: 10px;
+      border: none;
+      background: none;
+      font-size: 18px;
+      cursor: pointer;
+    }
+  </style>
 </head>
-
 <body>
-  <h1>HTML Rocks!!</h1>
-  <ul>
-  <li><a href="/hello">Click here to say hello</a></li>
-  <li><button id="hello-link">Click Me!</button></li>
-  <li><button id="joke-button">Dad Joke!</button></li>
-  <script src="script.js"></script>
-  </ul>
-  <img src="funny.png" alt="Funny Image" width="300" height="200">
+  <h1>To-Do List</h1>
+  <label for="newTask">New task:</label>
+  <input type="text" id="newTask" placeholder="Enter task here">
+  <button id="addBtn">Add</button>
 
-  <h2 id="joke-display"></h2>
+  <ol id="taskList">
+    <li><span class="task-text">Clean bathroom</span><button class="done-btn">&#10006;</button></li>
+    <li><span class="task-text">Study for big exam</span><button class="done-btn">&#10006;</button></li>
+    <li><span class="task-text">Feed fish</span><button class="done-btn">&#10006;</button></li>
+  </ol>
+
+  <script>
+    // Called when the DOM is fully loaded
+    function domLoaded() {
+      const addBtn = document.getElementById("addBtn");
+      const newTaskInput = document.getElementById("newTask");
+
+      // Register click event for Add button
+      addBtn.addEventListener("click", addBtnClick);
+
+      // Allow pressing Enter to add tasks
+      newTaskInput.addEventListener("keyup", function(event) {
+        if (event.key === "Enter") {
+          addBtnClick();
+        }
+      });
+
+      // Register removeTask for initial tasks
+      const doneButtons = document.querySelectorAll(".done-btn");
+      doneButtons.forEach(btn => btn.addEventListener("click", removeTask));
+    }
+
+    // When Add button (or Enter key) is pressed
+    function addBtnClick() {
+      const newTaskInput = document.getElementById("newTask");
+      const newTask = newTaskInput.value.trim();
+
+      // Prevent empty task from being added
+      if (newTask !== "") {
+        addTask(newTask);
+      }
+
+      // Clear and refocus input box
+      newTaskInput.value = "";
+      newTaskInput.focus();
+    }
+
+    // Add new <li> with task and ✖ button
+    function addTask(taskText) {
+      const taskList = document.querySelector("#taskList");
+
+      const newLi = document.createElement("li");
+      newLi.innerHTML = `<span class="task-text">${taskText}</span><button class="done-btn">&#10006;</button>`;
+
+      taskList.appendChild(newLi);
+
+      // Register removeTask() for the new done button
+      const allButtons = document.querySelectorAll(".done-btn");
+      const lastButton = allButtons[allButtons.length - 1];
+      lastButton.addEventListener("click", removeTask);
+    }
+
+    // Remove the clicked task
+    function removeTask(event) {
+      const li = event.target.parentNode; // the <li> element
+      const ol = li.parentNode; // the <ol> element
+      ol.removeChild(li);
+    }
+
+    // Initialize once DOM is loaded
+    window.addEventListener("DOMContentLoaded", domLoaded);
+  </script>
 </body>
-
 </html>
